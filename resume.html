@@ -3,53 +3,23 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mason Becker - Resume</title>
-
-    <link rel="stylesheet" href="css/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mason Becker | Resume</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/site.js"></script>
 </head>
 
-<body class="min-h-screen flex flex-col bg-zinc-900 text-white">
-
-    <nav class="navbar p-4 shadow">
-        <div class="flex gap-8">
-            <a href="index.html" class="hover:text-white">Home</a>
-            <a class="text-gray-500">Resume</a>
-            <a href="projects.html" class="hover:text-white">Projects</a>
+<body data-page="resume">
+    <main class="wrap">
+        <div class="page-head">
+            <h1>Resume</h1>
+            <p>B.S. Computer Engineering, UC Santa Cruz (2025). Embedded software, systems programming, and
+                hardware/software integration.</p>
+            <div class="cta"><a class="btn" href="images/resume.pdf" download>Download PDF</a><a class="btn ghost"
+                    href="images/resume.pdf" target="_blank" rel="noopener">Open in new tab</a></div>
         </div>
-    </nav>
-
-    <nav class="mobile-nav">
-        <select onchange="window.location=this.value">
-
-            <option value="index.html">Home</option>
-            <option selected value="resume.html">Resume</option>
-            <option value="projects.html"> Projects </option>
-
-        </select>
-    </nav>
-
-    <main class="flex-1">
-
-        <h1 class="text-center text-3xl font-bold mb-8">Resume</h1>
-        <br>
-
-        <!-- Introduction -->
-        <p>I'm a passionate Computer Engineer graduate from the University of California, Santa Cruz, with a strong
-            foundation in software development and hardware-software integration.</p>
-
-        <!-- Resume -->
-        <img src="images/resume.png" alt="Mason Becker Resume" class="mt-4 w-[80vw] h-auto text-center mx-auto">
-        <br>
+        <img class="resume-frame" src="images/resume.png" alt="Mason Becker resume">
     </main>
-
-    <div class="footer flex justify-between items-center mt-8">
-        <p>&copy; 2026 Mason Becker</p>
-        <p>
-            <a href="https://www.linkedin.com/in/mason-becker-5b20581b6" target="_blank"> LinkedIn </a>
-            &nbsp;|&nbsp;
-            <a href="https://github.com/marobeck" target="_blank">GitHub </a>
-        </p>
-    </div>
 </body>
 
 </html>
