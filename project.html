@@ -3,86 +3,76 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mason Becker</title>
-
-    <link rel="stylesheet" href="css/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mason Becker | Project</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/site.js"></script>
+    <script src="js/marked.min.js"></script>
 </head>
 
-<body class="bg-zinc-900 text-white">
-
-    <nav class="navbar p-4 shadow">
-        <div class="flex gap-8">
-            <a href="index.html" class="hover:text-white">Home</a>
-            <a href="resume.html" class="hover:text-white">Resume</a>
-            <a href="projects.html" class="hover:text-white">Projects</a>
-        </div>
-    </nav>
-
-    <nav class="mobile-nav">
-        <select onchange="window.location=this.value">
-
-            <option value="index.html">Home</option>
-            <option value="resume.html">Resume</option>
-            <option value="projects.html"> Projects </option>
-
-        </select>
-    </nav>
-
-    <main>
-
-        <article id="markdown-content" class="markdown-body">
-            Loading...
-        </article>
-
+<body data-page="project">
+    <main class="wrap" id="root">
+        <p>Loading...</p>
     </main>
+    <script>
+        const id = new URLSearchParams(location.search).get("id");
+        (async () => {
+            const root = document.getElementById("root");
+            const p = (await loadProjects()).find(x => x.folder === id);
+            const res = p && await fetch(`projects/${id}/project.md`);
 
-    <div class="footer flex justify-between items-center mt-8">
-        <p>&copy; 2026 Mason Becker</p>
-        <p>
-            <a href="https://www.linkedin.com/in/mason-becker-5b20581b6" target="_blank"> LinkedIn </a>
-            &nbsp;|&nbsp;
-            <a href="https://github.com/marobeck" target="_blank">GitHub </a>
-        </p>
-    </div>
-</body>
+            // Object not found page
+            if (!p || !res.ok) {
+                root.innerHTML = '<h1>Project not found.</h1><a href="projects.html">Back to projects</a>';
+                return;
+            }
 
-<script src="js/marked.min.js"></script>
-<script>
-    const params = new URLSearchParams(window.location.search);
-    const projectID = params.get("id");
-    const article =
-        document.getElementById("markdown-content");
-
-
-    async function loadProject() {
-        console.log(projectID);
-        const response =
-            await fetch(`projects/${projectID}/project.md`);
-
-        if (!response.ok) {
-            document.getElementById("markdown-content")
-                .innerHTML =
-                "<h1>Project not found.</h1>";
-
-            return;
-        }
-
-        const markdown =
-            await response.text();
-
-        document.getElementById("markdown-content")
-            .innerHTML = marked.parse(markdown);
-
-        article
-            .querySelectorAll("img")
-            .forEach(img => {
-
-                img.src =
-                    `projects/${projectID}/${img.getAttribute("src")}`;
-
+            // --- Build project page ---
+            document.title = `${p.title} | Mason Becker`;
+            const head = el("div", "proj-head");
+            // Back link
+            const back = el("a", "back", "\u2190 All projects");
+            back.href = "projects.html";
+            head.append(back);
+            // Meta info
+            const meta = el("div", "card-meta");
+            const st = statusBadge(p.status);
+            if (st) meta.append(st);
+            if (p.date) meta.append(el("span", null, p.date));
+            head.append(meta);
+            // Summary block
+            head.append(el("h1", null, p.title)); // Title
+            if (p.summary) head.append(el("p", "summary", p.summary));
+            // Parse markdown content
+            const tmp = document.createElement("div"); tmp.innerHTML = marked.parse(await res.text());
+            tmp.querySelectorAll("img").forEach(i => {
+                const src = i.getAttribute("src");
+                i.src = `projects/${id}/${src}`;
+                const f = el("figure"), cap = el("figcaption", null, i.alt), par = i.closest("p") || i;
+                par.replaceWith(f); // replace the <p> with a <figure>
+                f.append(i, cap);   // move the <img> and <figcaption> into the <figure>
+                i.onerror = () => f.remove(); // hides a figure whose image file is not added yet
             });
-    }
-    loadProject();
-</script>
+            // Remove first <h1> if present (the title is already displayed in the header)
+            const first = tmp.firstElementChild;
+            if (first && first.tagName === "H1") first.remove();
+            // Build article and aside
+            const art = el("article");
+            
+            // Parse each element in the markdown and add it to the article. If an <h2> is found, start a new panel.
+            let panel = null;
+            [...tmp.children].forEach(n => { if (n.tagName === "H2" || !panel) { panel = el("section", "panel"); art.append(panel); } panel.append(n); });
+            
+            // Build aside with project metadata
+            const aside = el("aside", "aside"); aside.append(el("h3", null, "At a glance"));
+            const dl = el("dl");
+            const add = (k, v) => { if (!v) return; dl.append(el("dt", null, k)); const d = el("dd"); if (v instanceof Node) d.append(v); else d.textContent = v; dl.append(d); };
+            add("Status", p.status); add("Date", p.date); add("My role", p.role); add("Stack", p.tags && tagList(p.tags)); aside.append(dl);
+            if (p.github) { const b = el("a", "btn", "View source on GitHub"); b.href = p.github; b.target = "_blank"; b.rel = "noopener"; aside.append(b); }
+            const lay = el("div", "proj-layout"); lay.append(art, aside);
+            root.innerHTML = ""; root.append(head, lay);
+        })();
+    </script>
+</body>
 
 </html>
