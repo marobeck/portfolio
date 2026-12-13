@@ -3,74 +3,60 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mason Becker</title>
-
-    <link rel="stylesheet" href="css/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mason Becker | Computer Engineer</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/site.js"></script>
 </head>
 
-<body class="bg-zinc-900 text-white">
-
-    <nav class="navbar p-4 shadow">
-        <div class="flex gap-8">
-            <a class="text-gray-500">Home</a>
-            <a href="resume.html" class="hover:text-white">Resume</a>
-            <a href="projects.html" class="hover:text-white">Projects</a>
-        </div>
-    </nav>
-
-    <nav class="mobile-nav">
-        <select onchange="window.location=this.value">
-
-            <option selected value="index.html">Home</option>
-            <option value="resume.html">Resume</option>
-            <option value="projects.html"> Projects </option>
-
-        </select>
-    </nav>
-
-    <main class="flex flex-col justify-center items-center h-[90vh]">
-
-        <h1 class="text-6xl font-bold">
-            Mason Becker
-        </h1>
-
-        <br>
-
-        <h2 class="text-3xl font-semibold mt-2">
-            Computer Engineer
-        </h2>
-
-        <p class="text-xl text-gray-400 mt-3">
-            Building embedded systems, software, and interactive experiences
-        </p>
-
-
-        <br>
-
-        <!-- Links -->
-        <a href="resume.html" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-            Resume
-        </a>
-
-        <br>
-
-        <a href="projects.html" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-            Projects
-        </a>
-
-        <br>
-
-
+<body data-page="home">
+    <main class="wrap">
+        <section class="hero">
+            <div class="eyebrow">Computer Engineer &middot; UC Santa Cruz '25</div>
+            <h1>Mason Becker</h1>
+            <p class="tagline">Building embedded systems, software, and interactive experiences.</p>
+            <p class="lead">I'm a computer engineering graduate focused on embedded software, systems programming, and
+                hardware/software integration. My projects range from microcontroller-based sensing systems to Linux
+                applications and interactive software. Based in Long Beach, CA, and looking for entry-level embedded,
+                aerospace,
+                and systems roles.</p>
+            <div class="cta"><a class="btn" href="projects.html">View projects</a><a class="btn ghost"
+                    href="resume.html">Resume</a></div>
+        </section>
+        <section class="section">
+            <div class="section-head">
+                <h2>Featured work</h2><a href="projects.html">All projects &rarr;</a>
+            </div>
+            <div class="grid" id="featured"></div>
+        </section>
+        <section class="section">
+            <div class="section-head">
+                <h2>Skills</h2>
+            </div>
+            <div class="skills">
+                <div class="skill-group">
+                    <h3>Languages</h3>
+                    <div class="tags"><span class="tag">C</span><span class="tag">C++</span><span
+                            class="tag">Python</span><span class="tag">Bash</span><span class="tag">C#</span></div>
+                </div>
+                <div class="skill-group">
+                    <h3>Embedded</h3>
+                    <div class="tags"><span class="tag">ESP32</span><span class="tag">Teensy</span><span
+                            class="tag">Arduino</span><span class="tag">FreeRTOS</span><span class="tag">I2C</span><span
+                            class="tag">SPI</span><span class="tag">UART</span><span class="tag">RS-485</span></div>
+                </div>
+                <div class="skill-group">
+                    <h3>Tools</h3>
+                    <div class="tags"><span class="tag">Linux</span><span class="tag">Git</span><span
+                            class="tag">GCC</span><span class="tag">Make</span><span class="tag">CMake</span><span
+                            class="tag">Qt</span><span class="tag">SQLite</span></div>
+                </div>
+            </div>
+        </section>
     </main>
-    <div class="footer flex justify-between items-center mt-8">
-        <p>&copy; 2026 Mason Becker</p>
-        <p>
-            <a href="https://www.linkedin.com/in/mason-becker-5b20581b6" target="_blank"> LinkedIn </a>
-            &nbsp;|&nbsp;
-            <a href="https://github.com/marobeck" target="_blank">GitHub </a>
-        </p>
-    </div>
-
+    <script>
+    loadProjects().then(ps => { const g = document.getElementById("featured"); ps.filter(p => p.featured).forEach(p => g.append(buildCard(p))); });
+    </script>
 </body>
 
 </html>

@@ -1,55 +1,168 @@
 [
     {
+        "title": "Capacitive Well-Level Sensor",
+        "type": "technical",
+        "folder": "well-level-sensor",
+        "status": "In development",
+        "summary": "Long-term water-level monitor for unattended wells. A coaxial capacitive probe is read by an Arduino Pro Mini, sent over RS-485 to a Teensy 4.1, and logged to an SD card.",
+        "tags": [
+            "Arduino",
+            "Teensy 4.1",
+            "RS-485",
+            "Capacitive sensing",
+            "SD logging",
+            "C++"
+        ],
+        "cover": "diagram",
+        "pipeline": [
+            [
+                "Coaxial probe",
+                null
+            ],
+            [
+                "Arduino Pro Mini",
+                "charge time"
+            ],
+            [
+                "Teensy 4.1",
+                "RS-485"
+            ],
+            [
+                "SD card",
+                "timestamped log"
+            ]
+        ],
+        "github": "https://github.com/marobeck/fluid-level-sensor",
+        "featured": true
+    },
+    {
         "title": "Schedule Companion",
         "type": "technical",
         "folder": "schedule-companion",
-        "thumbnail": "schedule_companion_render.png"
+        "thumbnail": "schedule_companion_render.png",
+        "status": "Complete",
+        "date": "Senior capstone, 2024-25",
+        "role": "Embedded firmware (ESP32)",
+        "summary": "Offline-first scheduling system. I wrote the ESP32 firmware that keeps a local copy of the schedule on an SD card and synchronizes it with a cloud database when connectivity returns.",
+        "tags": [
+            "ESP32",
+            "FreeRTOS",
+            "C/C++",
+            "SD storage",
+            "Cloud sync"
+        ],
+        "featured": true
     },
     {
         "title": "Acoustic Monitor",
         "type": "technical",
         "folder": "acoustic-monitor",
-        "thumbnail": "breadboard.jpg"
+        "thumbnail": "breadboard.jpg",
+        "date": "November 2025 - March 2026",
+        "cover": "diagram",
+        "pipeline": [
+            [
+                "I2S microphone",
+                null
+            ],
+            [
+                "ESP32-C3",
+                "event detection"
+            ],
+            [
+                "SD card + RTC",
+                "timestamped clips"
+            ],
+            [
+                "Python + PyTorch",
+                "false-positive filter"
+            ]
+        ],
+        "status": "Complete",
+        "summary": "Low-power outdoor audio recorder that saves clips only when it detects activity, paired with a Python/PyTorch pipeline that filters false detections after collection.",
+        "tags": [
+            "ESP32-C3",
+            "I2S",
+            "RTC",
+            "SD logging",
+            "Python",
+            "PyTorch"
+        ],
+        "featured": true
     },
     {
         "title": "mCal2",
         "type": "technical",
         "folder": "mCal2",
-        "thumbnail": "mCal-thumb.png"
+        "thumbnail": "mCal2-Demo.png",
+        "status": "Ongoing",
+        "summary": "Task and habit manager built around flexible 'taskblocks'. C++/Qt client with SQLite storage, synced through a FastAPI server that merges overlapping changes.",
+        "tags": [
+            "C++",
+            "Qt",
+            "SQLite",
+            "Python",
+            "FastAPI"
+        ],
+        "github": "https://github.com/marobeck/mCal2"
     },
     {
-        "title": "Photo Dojo Controller",
+        "title": "Photo Dojo Arcade Controller",
         "type": "technical",
         "folder": "furry-dojo",
-        "thumbnail": "title.png"
+        "thumbnail": "screen_switching.gif",
+        "status": "Complete",
+        "date": "August - September 2026",
+        "summary": "Python compatibility layer that let a Nintendo DSi game run on a two-display convention arcade cabinet, using OpenCV to detect screens and swap displays automatically.",
+        "tags": [
+            "Python",
+            "OpenCV",
+            "Pygame",
+            "Tkinter"
+        ]
     },
-    
     {
         "title": "Well Witches",
         "type": "game",
         "thumbnail": "well_witches.png",
         "url": "https://game-design-art-collab.itch.io/well-witches",
-        "role": "Ability Programming"
+        "role": "Ability programming",
+        "tags": [
+            "Unity",
+            "C#"
+        ]
     },
     {
         "title": "Malisense",
         "type": "game",
         "thumbnail": "malisense.png",
         "url": "https://game-design-art-collab.itch.io/malisense",
-        "role": "AI Programming"
+        "role": "AI programming",
+        "tags": [
+            "Unity",
+            "C#"
+        ]
     },
     {
         "title": "Taco Cat",
         "type": "game",
         "thumbnail": "taco_cat.png",
         "url": "https://game-design-art-collab.itch.io/tacocat",
-        "role": "UI Programming"
+        "role": "UI programming",
+        "tags": [
+            "Unity",
+            "C#"
+        ]
     },
     {
         "title": "Trigger Treat",
         "type": "game",
         "thumbnail": "trigger_treat.png",
         "url": "https://vitic.itch.io/trigger-treat",
-        "role": "Programming"
+        "role": "Programming",
+        "tags": [
+            "Unity",
+            "C#"
+        ]
     }
 ]

@@ -32,9 +32,3 @@ The server side runs on Python with FastAPI and uses its own SQLite database for
 I developed mCal as a multiplatform application with synchronized data between clients. This allows the application to extend beyond a single device while maintaining a consistent view of tasks and habits.
 
 Throughout development, I have worked across the user experience, application behavior, and data management needed to bring these pieces together. The project reflects my interest in building practical software that combines thoughtful interface design with reliable underlying systems.
-
-## Project status
-
-mCal remains an active work in progress. I continue to develop its features and refine the experience as the application evolves.
-
-**Explore the project:** [View the source code on GitHub](https://github.com/marobeck/mCal2)
